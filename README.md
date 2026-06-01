@@ -34,6 +34,12 @@ git config --global credential.UseHttpPath true
 ## Step 3: Clone the Repository
 You can now clone any repository using the standard HTTPS URL. You will **not** be prompted for a username or password.
 
+> [!NOTE]
+> Standard Git commands cannot create a remote repository on AWS CodeCommit. Before cloning or pushing, the repository must be created first. You can create it in the AWS Web Console or via the AWS CLI:
+> ```powershell
+> aws codecommit create-repository --repository-name <repository-name>
+> ```
+
 ```powershell
 git clone https://git-codecommit.<region>.amazonaws.com/v1/repos/<repository-name>
 ```
